@@ -1,1 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendrier fériés – Marchés US · UK · FR · DE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{var t=JSON.parse(localStorage.getItem("cm:theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f4f6;--card:#fff;--tx:#14171c;--mu:#6b7280;--ln:#e4e6ea;--ln2:#cfd3da;--acc:#0a66d9;--s2:#f6f7f9;
+--closed:#d92d45;--bank:#d98b0c;--early:var(--bank);--bridge:var(--bank);--news:#1f9d6a;
+--tech:var(--tx);--sh:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.14);
+--fn:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--card:#1f2024;--tx:#f1f2f4;--mu:#8b9099;--ln:#2d3036;--ln2:#40444c;--acc:#3b9bff;--s2:#1a1b1f;--closed:#f0566a;--bank:#f5a524;--early:var(--bank);--bridge:var(--bank);--news:#3ecf8e;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--bg:#16171a;--card:#1f2024;--tx:#f1f2f4;--mu:#8b9099;--ln:#2d3036;--ln2:#40444c;--acc:#3b9bff;--s2:#1a1b1f;--closed:#f0566a;--bank:#f5a524;--early:var(--bank);--bridge:var(--bank);--news:#3ecf8e;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.7)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;overflow:hidden}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font:400 14px/1.45 var(--fn);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:12px;padding:16px 20px 18px;max-width:1520px;margin:0 auto}
+.glass{position:relative;background:var(--card);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh)}
+.top,.tools{display:flex;align-items:center;gap:10px;min-width:0}
+.sp{flex:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(#fff,#fff) 7px 12px/3px 9px no-repeat,linear-gradient(#fff,#fff) 12.5px 7px/3px 14px no-repeat,linear-gradient(#fff,#fff) 18px 10px/3px 10px no-repeat,var(--acc)}
+.nav{display:flex;align-items:center;gap:6px;margin-left:18px}
+.nav .a,.pill,.ic{height:34px;border:1px solid var(--ln);border-radius:8px;background:var(--card);font-weight:600;transition:.15s}
+.nav .a{width:34px;font-size:18px;line-height:1}.pill{padding:0 13px;font-size:13px}.ic{width:34px}
+.nav .a:hover,.pill:hover,.ic:hover{border-color:var(--ln2);background:var(--s2)}
+.ttl{font-size:clamp(19px,2.4vw,25px);font-weight:700;letter-spacing:-.02em;text-transform:capitalize;padding:0 12px;min-width:170px;text-align:center;height:34px;border-radius:8px}
+.ttl:hover{background:var(--s2)}.ttl span{color:var(--mu);font-weight:500;margin-left:8px}.ttl:after{content:"▾";font-size:11px;color:var(--mu);margin-left:8px}
+.led{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--c,var(--ln2))}
+.clk{display:flex;gap:16px;font-size:12px;color:var(--mu);margin-right:8px}
+.clk b{color:var(--tx);font-weight:600}.clk span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--news);margin-right:6px;vertical-align:1px}
+.seg{display:flex;gap:2px;padding:3px;background:var(--s2);border:1px solid var(--ln);border-radius:10px}
+.seg button{padding:7px 15px;border-radius:8px;color:var(--mu);font-weight:600;font-size:13px;white-space:nowrap;transition:.15s}
+.seg button:hover{color:var(--tx)}.seg button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.flt{display:flex;gap:6px}
+.flt button{height:32px;padding:0 13px;border:1px solid var(--ln);border-radius:999px;background:var(--card);font-weight:600;font-size:13px;color:var(--mu);white-space:nowrap;transition:.15s}
+.flt button.on{color:var(--tx);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:11px 15px;box-shadow:var(--sh);min-width:0}
+.kpi small{display:block;color:var(--mu);font-size:12px;font-weight:500}
+.kpi b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;margin:1px 0;color:var(--c,var(--tx));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{display:block;color:var(--mu);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;min-height:0}
+.cal{display:flex;flex-direction:column;padding:16px 16px 12px;min-height:0}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:12px;font-weight:600;color:var(--mu);text-align:center;padding:0 0 8px}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.grid.fr{animation:sr .22s ease}.grid.fl{animation:sl .22s ease}
+@keyframes sr{from{opacity:0;transform:translateX(14px)}}@keyframes sl{from{opacity:0;transform:translateX(-14px)}}
+.cell{position:relative;container-type:inline-size;min-height:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;padding:6px;border:1px solid var(--ln);border-radius:10px;background:color-mix(in srgb,var(--closed) calc(var(--h,0)*9%),var(--card));transition:border-color .12s,box-shadow .12s}
+@media(hover:hover){.cell:hover{border-color:var(--ln2);box-shadow:0 2px 10px -4px rgba(0,0,0,.25)}}
+.cell.out{opacity:.35}.cell.we{background:var(--s2)}
+.cell.r2{background:color-mix(in srgb,var(--closed) 10%,var(--card));border-color:color-mix(in srgb,var(--closed) 55%,var(--ln))}
+.cell.r1{background:color-mix(in srgb,var(--bank) 10%,var(--card));border-color:color-mix(in srgb,var(--bank) 55%,var(--ln))}
+.cell.sel{box-shadow:0 0 0 2px var(--acc);border-color:var(--acc)}
+.n{position:absolute;top:6px;left:7px;font-weight:600;font-size:13px;line-height:1;width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
+.today .n{background:var(--acc);color:#fff}
+.mid{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding-top:20px}
+.nm{display:none;font-size:11px;color:var(--mu);line-height:1.25;overflow:hidden;-webkit-line-clamp:1;-webkit-box-orient:vertical;max-width:100%}
+@media(min-height:860px) and (min-width:901px){.nm{display:-webkit-box}}
+.cps{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;align-content:center;max-width:100%}
+.cp.g{background:color-mix(in srgb,var(--mu) 20%,transparent);color:var(--mu)}
+.pg,.dts{display:none}
+.pg{align-items:center;justify-content:center;gap:3px;max-width:100%}
+.pc{display:flex;align-items:center;gap:3px;min-width:0}.pc small{font-size:9px;color:var(--mu)}
+.pa{cursor:pointer;width:16px;height:16px;display:grid;place-items:center;border-radius:5px;background:var(--s2);color:var(--mu);font-size:12px;line-height:1;flex:none}.pa:hover{background:var(--ln);color:var(--tx)}
+.dts{gap:3px;flex-wrap:wrap;justify-content:center}.dd{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,var(--mu))}
+.mid.many .cps{display:none}.mid.many .pg{display:flex}
+@container (max-width:104px){.mid .cps{display:none}.mid .pg{display:flex}.cp{font-size:9.5px;padding:1px 5px}}
+@container (max-width:72px){.mid .pg,.mid.many .pg{display:none}.mid .dts,.mid.many .dts{display:flex}}
+.cp{font-style:normal;font-size:10.5px;font-weight:600;padding:1px 6px;line-height:1.55;border-radius:6px;background:color-mix(in srgb,var(--c) 17%,transparent);color:var(--c);white-space:nowrap}
+.t-closed{--c:var(--closed)}.t-bank{--c:var(--bank)}.t-early{--c:var(--early)}.t-bridge{--c:var(--bridge)}.t-news{--c:var(--news)}.t-tech{--c:var(--tx)}
+.cell.past{filter:grayscale(1);opacity:.5}.cell.past:hover{opacity:.85}.cell.past.sel{opacity:.9;filter:grayscale(.5)}
+.sl{display:flex;flex-direction:column;gap:6px}
+.sl a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--s2);color:var(--tx);text-decoration:none;font-size:13px;transition:.15s}
+.sl a:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--s2))}.sl a b{font-weight:600}.sl a span{color:var(--mu);font-size:11.5px;white-space:nowrap}
+.rules{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;padding-top:11px;border-top:1px solid var(--ln);margin-top:10px;font-size:12px;color:var(--mu)}
+.rules i{margin-right:7px}
+.hint{font-size:11.5px;color:var(--mu);text-align:center;padding-top:8px}
+.hint kbd{font:inherit;font-weight:600;border:1px solid var(--ln2);border-radius:5px;padding:0 5px;background:var(--s2);color:var(--tx)}
+.side{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.handle{display:none}
+.tabs{display:flex;border-bottom:1px solid var(--ln);padding:0 8px}
+.tabs button{flex:1;padding:14px 0 12px;color:var(--mu);font-weight:600;font-size:13px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s}
+.tabs button:hover{color:var(--tx)}.tabs button.on{color:var(--tx);border-color:var(--acc)}
+.body{flex:1;min-height:0;overflow:auto;padding:16px;scrollbar-width:thin;scrollbar-color:var(--ln2) transparent;animation:fi .18s ease}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}}
+.dt{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}.dt small{color:var(--mu);font-weight:500;font-size:14px;margin-left:8px}
+.sec{font-weight:600;font-size:12px;color:var(--mu);margin:18px 0 6px;letter-spacing:.02em}
+.sts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.st{flex:1;min-width:76px;padding:8px 10px;background:var(--s2);border:1px solid var(--ln);border-left:3px solid var(--c,var(--ln2));border-radius:10px;font-size:12px;font-weight:600}
+.st em{display:block;font-style:normal;color:var(--mu);font-weight:400;margin-top:1px}
+.card{background:var(--s2);border:1px solid var(--ln);border-left:3px solid var(--c);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.card b{font-size:14px;font-weight:600}.card p{margin:4px 0 0;font-size:12.5px;color:var(--mu)}
+.empty{color:var(--mu);font-size:13px}
+.rk{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.rk.r2{background:color-mix(in srgb,var(--closed) 17%,transparent);color:var(--closed)}.rk.r1{background:color-mix(in srgb,var(--bank) 17%,transparent);color:var(--bank)}.rk.rn{background:color-mix(in srgb,var(--news) 17%,transparent);color:var(--news)}.rk.r0{background:var(--s2);color:var(--mu);border:1px solid var(--ln)}
+.ir{display:grid;grid-template-columns:72px auto 1fr;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--ln);font-size:13px}
+.ir b{font-weight:600}.ir small{color:var(--mu);font-size:11.5px;line-height:1.3}.nb{color:var(--news);font-weight:600}
+.al{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin-bottom:8px;border-radius:10px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.al b{flex:none;font-size:12px;font-weight:700;color:var(--c);padding-top:1px;letter-spacing:.02em}.al span{font-size:12.5px}
+.nx{border:1px solid color-mix(in srgb,var(--acc) 45%,var(--ln));background:color-mix(in srgb,var(--acc) 9%,var(--card));border-radius:12px;padding:15px;margin-bottom:12px}
+.nx small{color:var(--mu)}.nx b{display:block;font-size:18px;font-weight:600;margin:3px 0;line-height:1.2}.nx .d{font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--acc)}
+.up{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:10px}
+.up:hover{background:var(--s2)}
+.db{flex:none;width:46px;text-align:center;background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:4px 0;font-weight:700;font-size:17px;line-height:1.1}.db small{display:block;font-size:10px;color:var(--mu);font-weight:500;text-transform:uppercase}
+.ut{flex:1;min-width:0;font-weight:600;font-size:13px}.ut span{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:9px 5px;text-align:center;border-top:1px solid var(--ln)}th{border-top:0;color:var(--mu);font-weight:600;font-size:11.5px}th:first-child,td:first-child{text-align:left;font-weight:500}
+.pop{position:fixed;z-index:50;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translateX(-50%);width:min(380px,calc(100% - 24px));padding:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);animation:pi .16s ease}
+.pop[hidden]{display:none}
+#ck{width:min(800px,calc(100% - 24px));max-height:calc(100% - 90px);overflow:auto;top:calc(env(safe-area-inset-top,0px) + 56px)}
+.ckg{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ckc .dt{font-size:17px;margin-bottom:6px}.ckv{color:var(--acc);font-weight:600;font-size:13px;margin-bottom:6px}
+.ckl{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--ln);font-size:13px}
+.zf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.zf .seg{flex-wrap:wrap}
+.zi{font-size:13px;color:var(--mu)}.zi input{width:64px;height:34px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;padding:0 8px;margin-right:6px}
+.zl{max-height:200px;overflow:auto;border:1px solid var(--ln);border-radius:10px;padding:2px 12px}
+.zr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ln);font-size:13px}.zr:first-child{border-top:0}.zr span{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dotr{flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:7px}.kpi:nth-child(4){cursor:pointer}
+.x{position:absolute;top:12px;right:14px;width:30px;height:30px;border:1px solid var(--ln);border-radius:8px}.x:hover{background:var(--s2)}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.mg button{padding:11px 0;border:1px solid var(--ln);border-radius:9px;font-weight:600;text-transform:capitalize}.mg button:hover{border-color:var(--ln2)}.mg button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc)}
+.my{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:19px}.my button{width:34px;height:34px;border:1px solid var(--ln);border-radius:9px}
+.lgi{display:flex;gap:10px;margin:9px 0;font-size:12.5px}.lgi i{flex:none;width:10px;height:10px;border-radius:3px;margin-top:4px;background:var(--c)}.lgi span{color:var(--mu)}
+.veil{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5)}.veil[hidden]{display:none}
+@media(max-height:760px){.kpis{display:none}.app{grid-template-rows:auto auto minmax(0,1fr)}}
+@media(max-width:900px){
+.app{padding:10px 10px 12px;gap:8px;grid-template-rows:auto auto minmax(0,1fr)}
+.kpis{display:none}.brand span,.hint,.rules,.pill.td,.clk{display:none}.nav{margin-left:0}.ttl{min-width:0;padding:0 6px}
+.tools{overflow-x:auto;scrollbar-width:none}.tools .sp{display:none}.tools::-webkit-scrollbar{display:none}
+.seg button{padding:7px 11px}
+.mn{grid-template-columns:1fr;padding-bottom:62px}
+.cal{padding:10px 8px 8px}.grid,.dow{gap:4px}
+.cell{padding:2px;border-radius:8px}.n{font-size:11px;width:18px;height:18px;top:3px;left:3px}.mid{padding-top:16px}.cp{font-size:9.5px;padding:1px 4px}
+.side{position:fixed;z-index:30;left:6px;right:6px;bottom:0;height:72%;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(calc(100% - 62px - env(safe-area-inset-bottom,0px)));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.side.open{transform:none}
+.handle{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:8px 14px 6px;min-height:62px}
+.handle i{width:38px;height:4px;border-radius:4px;background:var(--ln2)}
+.handle span{display:flex;gap:5px;align-items:center;font-weight:600;font-size:13px}
+.ckg{grid-template-columns:1fr}.pill.ck .lbl{display:none}
+}
+
+/* ── polish ── */
+:root{color-scheme:light dark}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@keyframes pi{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+button,.cell,.kpi{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cell{cursor:pointer;user-select:none;-webkit-user-select:none}
+.cell:focus-visible,.kpi:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.flt button:disabled{opacity:.4;cursor:not-allowed}
+.ttl{white-space:nowrap}
+.body,.zl,#ck{overscroll-behavior:contain}
+.pop .dt{padding-right:40px}
+.mpt{width:100%;margin-top:10px}
+@media(max-width:560px){
+.brand{display:none}
+.top{gap:6px}.nav{gap:4px}
+.ttl{font-size:16px;padding:0 4px}.ttl span{margin-left:4px}.ttl:after{margin-left:4px}
+.nav .a,.ic{width:32px}.pill{padding:0 9px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="logo"></div><span>Calendrier des marchés</span></div>
+<div class="nav"><button class="a" id="prev" aria-label="Mois précédent">‹</button><button class="ttl" id="ttl" aria-label="Choisir un mois" aria-haspopup="dialog"></button><button class="a" id="next" aria-label="Mois suivant">›</button><button class="pill td" id="today">Aujourd’hui</button></div>
+<div class="sp"></div>
+<button class="pill ck" id="ckb" aria-label="Checklist du matin" aria-haspopup="dialog" title="Checklist du matin (M)"><i class="led" id="led"></i>☀ <span class="lbl">Checklist</span></button><div class="clk" id="clk"></div><button class="ic" id="lg" aria-label="Légende" aria-haspopup="dialog" title="Légende (?)">?</button><button class="ic" id="theme" aria-label="Changer de thème" title="Thème clair / sombre">◐</button>
+</header>
+<div class="tools">
+<div class="seg" id="vw" role="group" aria-label="Vue"><button data-v="pays" class="on" title="Vue par pays (1)">Pays</button><button data-v="0" title="Vue EURUSD (2)">EURUSD</button><button data-v="1" title="Vue GBPUSD (3)">GBPUSD</button><button data-v="2" title="Vue XAUUSD (4)">XAUUSD</button><button data-v="3" title="Vue US100 (5)">US100</button></div>
+<div class="sp"></div>
+<div class="flt" id="flt" role="group" aria-label="Filtres"><button data-c="US" class="on">🇺🇸 US</button><button data-c="UK" class="on">🇬🇧 UK</button><button data-c="FR" class="on">🇫🇷 FR</button><button data-c="DE" class="on">🇩🇪 DE</button><button data-c="NEWS" class="on">⚡ Annonces</button><button data-c="TECH" class="on">▲ Tech</button></div>
+</div>
+<section class="kpis" id="kpis"></section>
+<main class="mn">
+<section class="cal glass" id="cal">
+<div class="dow"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+<div class="grid" id="grid"></div>
+<div class="rules"><span><i class="cp t-closed">NO TRADE</i> jour fermé · clôture anticipée · prudence</span><span><i class="cp t-closed">ZONES ✕</i> créées un jour fermé : bannies</span><span><i class="cp t-news">⚡ VOLATILITÉ</i> exécutions prudentes</span></div>
+<div class="hint"><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> jours · <kbd>PgUp</kbd> <kbd>PgDn</kbd> ou molette : mois · <kbd>T</kbd> aujourd’hui · <kbd>M</kbd> checklist · <kbd>1</kbd>–<kbd>5</kbd> vues · <kbd>?</kbd> légende · <kbd>Échap</kbd> fermer</div>
+</section>
+<aside class="side glass" id="side">
+<button class="handle" id="handle" aria-label="Détails du jour" aria-expanded="false" aria-controls="body"><i></i><span id="peek"></span></button>
+<div class="tabs" id="tabs" role="tablist" aria-label="Panneau de détails"><button role="tab" data-t="day" class="on">Jour</button><button role="tab" data-t="up">À venir</button><button role="tab" data-t="rl">Règles</button></div>
+<div class="body" id="body" role="tabpanel"></div>
+</aside>
+</main>
+</div>
+<div class="veil" id="veil" hidden></div>
+<div class="pop glass" id="mp" role="dialog" aria-modal="true" aria-label="Choisir un mois" hidden></div>
+<div class="pop glass" id="ck" role="dialog" aria-modal="true" aria-label="Checklist du matin" hidden></div>
+<div class="pop glass" id="lgp" role="dialog" aria-modal="true" aria-label="Légende" hidden>
+<button class="x" data-close aria-label="Fermer">✕</button><div class="dt">Légende</div>
+<div class="lgi" style="--c:var(--closed)"><i></i><div><b>Marché fermé</b><br><span>Aucune cotation : gap probable, risque overnight.</span></div></div>
+<div class="lgi" style="--c:var(--bank)"><i></i><div><b>Prudence : banques fermées, clôture anticipée ou pont</b><br><span>Liquidité réduite : fin de séance sans liquidité, acteurs absents, volumes minces, marché peu rationnel.</span></div></div>
+<div class="lgi" style="--c:var(--news)"><i></i><div><b>Annonce (FOMC, NFP, CPI, BoE, BCE)</b><br><span>Volatilité forte autour de l’heure de publication.</span></div></div>
+<div class="lgi" style="--c:var(--tech)"><i></i><div><b>Méga-caps Nasdaq (AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO)</b><br><span>Résultats et événements : volatilité sur US100.</span></div></div>
+<div class="lgi" style="--c:var(--ln2)"><i></i><div><b>Jour grisé</b><br><span>Annonce macro ou résultat d’action passé depuis plus de 24 h : clique pour les sources. Les jours fermés, prudence et ponts gardent leurs couleurs.</span></div></div>
+<div class="empty" style="margin-top:10px;font-size:12px">Tendances observées, pas des certitudes. Annonces : déc. 2026 → déc. 2027 (dates 2027 provisoires), heures de Paris. Vérifie toujours les calendriers officiels.</div>
+</div>
+<script>
+const MN=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const DN=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+const FL={US:"🇺🇸",UK:"🇬🇧",FR:"🇫🇷",DE:"🇩🇪",EU:"🇪🇺"};
+const TL={closed:"Marché fermé",bank:"Banques fermées",early:"Clôture anticipée",bridge:"Pont"};
+const IMP={tech:"Résultats ou événement d’une méga-cap du Nasdaq : forte volatilité sur US100, surtout autour de la clôture US et à l’ouverture suivante. Gaps possibles, spreads élargis.",news:"Annonce à fort impact : volatilité forte et spreads élargis autour de l’heure de publication. Évite d’entrer juste avant ; réduis la taille ou attends la première réaction.",closed:"Aucune cotation. Les nouvelles tombent sans réaction possible : gap à la réouverture, risque overnight sur les positions, et les produits liés (futures, ADR, CFD) bougent seuls avec peu de liquidité.",bank:"Les actions cotent, mais financement, change et règlement-livraison tournent au ralenti : volumes plus faibles, spreads plus larges et exécutions moins fiables, surtout sur l’obligataire et les devises.",early:"Séance raccourcie : la liquidité de fin de journée disparaît, les ordres au marché glissent plus et la clôture peut être déformée par un faible nombre d’échanges.",bridge:"Beaucoup de gérants et de traders sont absents : volumes minces, marché nerveux et moins rationnel. Un petit flux suffit à faire bouger les prix, avec un risque de faux signaux et de cassures qui ne tiennent pas."};
+const iso=d=>d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");
+const D=(y,m,d)=>new Date(Date.UTC(y,m,d));
+const add=(d,n)=>D(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+n);
+const dow=d=>(d.getUTCDay()+6)%7; // 0=lun
+const wk=d=>dow(d)<5;
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return D(y,mo-1,da)}
+function nth(y,m,n,w){let d=D(y,m,1);while(dow(d)!==w)d=add(d,1);return add(d,7*(n-1))}
+function last(y,m,w){let d=D(y,m+1,0);while(dow(d)!==w)d=add(d,-1);return d}
+function obs(d){return dow(d)===5?add(d,-1):dow(d)===6?add(d,1):d}
+const cache={};
+const NW=[];const addN=(ds,c,s,n,i)=>ds.split(" ").forEach(d=>NW.push([d,c,s,n,i]));
+addN("2026-12-09 2027-01-27 2027-03-17 2027-04-28 2027-06-09 2027-07-28 2027-09-15 2027-11-17","US","FOMC","FOMC – décision de taux (20h)","0123");
+addN("2026-12-04 2027-01-08 2027-02-05 2027-03-05 2027-04-02 2027-05-07 2027-06-04 2027-07-02 2027-08-06 2027-09-03 2027-10-08 2027-11-05 2027-12-03","US","NFP","NFP – emploi américain (14h30)","0123");
+addN("2026-12-10 2027-01-13 2027-02-11 2027-03-10 2027-04-13 2027-05-12 2027-06-10 2027-07-14 2027-08-11 2027-09-14 2027-10-14 2027-11-10 2027-12-10","US","CPI","CPI US – inflation (14h30)","0123");
+addN("2026-12-17 2027-02-04 2027-03-18 2027-04-29 2027-06-17 2027-07-29 2027-09-16 2027-11-04 2027-12-16","UK","BoE","BoE – décision de taux (13h)","1");
+addN("2026-12-17 2027-02-04 2027-03-18 2027-04-29 2027-06-10 2027-07-22 2027-09-09 2027-10-28 2027-12-16","EU","BCE","BCE – décision de taux (14h15)","0");
+const TW=[];const addT=(ds,s,n,tk,u)=>ds.split(" ").forEach(d=>TW.push([d,s,n,tk,u]));
+const AC=" (après clôture US)";
+addT("2026-01-28","MSFT","Microsoft – résultats T2 FY26"+AC,"MSFT");addT("2026-01-28","META","Meta – résultats T4 2025"+AC,"META");addT("2026-01-28","TSLA","Tesla – résultats T4 2025"+AC,"TSLA");
+addT("2026-01-29","AAPL","Apple – résultats T1 FY26"+AC,"AAPL");addT("2026-02-04","GOOGL","Alphabet – résultats T4 2025"+AC,"GOOGL");addT("2026-02-05","AMZN","Amazon – résultats T4 2025"+AC,"AMZN");
+addT("2026-02-25","NVDA","Nvidia – résultats T4 FY26"+AC,"NVDA");addT("2026-06-03","AVGO","Broadcom – résultats T2 FY26"+AC,"AVGO");addT("2026-07-22","GOOGL","Alphabet – résultats T2 2026"+AC,"GOOGL");
+addT("2026-10-21","META","Meta – résultats T3 2026"+AC,"META");addT("2026-10-28","GOOGL","Alphabet – résultats T3 2026"+AC,"GOOGL");addT("2026-10-28","MSFT","Microsoft – résultats T1 FY27"+AC,"MSFT");
+addT("2026-10-29","AMZN","Amazon – résultats T3 2026"+AC,"AMZN");addT("2026-11-17","NVDA","Nvidia – résultats T3 FY27"+AC,"NVDA");addT("2026-12-09","AVGO","Broadcom – résultats T4 FY26 (23h)","AVGO");
+addT("2027-03-15 2027-03-16 2027-03-17 2027-03-18","NVDA","Nvidia GTC 2027 (San Jose)","NVDA","https://www.nvidia.com/gtc/");
+function year(y){
+if(cache[y])return cache[y];
+const ev={};const push=(d,c,n,t)=>{const k=iso(d);(ev[k]=ev[k]||[]).push({c,n,t})};
+const E=easter(y),GF=add(E,-2),EM=add(E,1);
+// US
+const tg=nth(y,10,4,3);
+const j1=D(y,0,1);if(dow(j1)!==5)push(dow(j1)===6?add(j1,1):j1,"US","Jour de l’An"+(dow(j1)===6?" (reporté)":""),"closed");
+push(nth(y,0,3,0),"US","Martin Luther King Jr. Day","closed");
+push(nth(y,1,3,0),"US","Presidents’ Day","closed");
+push(GF,"US","Good Friday (NYSE fermé, Fed ouverte)","closed");
+push(last(y,4,0),"US","Memorial Day","closed");
+push(obs(D(y,5,19)),"US","Juneteenth","closed");
+const j4=obs(D(y,6,4));push(j4,"US","Independence Day"+(iso(j4)!==iso(D(y,6,4))?" (reporté)":""),"closed");
+const j3=D(y,6,3);if(wk(j3)&&dow(D(y,6,4))>=1&&dow(D(y,6,4))<=4)push(j3,"US","Veille Independence Day","early");
+push(nth(y,8,1,0),"US","Labor Day","closed");
+push(nth(y,9,2,0),"US","Columbus Day (banques/obligataire)","bank");
+push(obs(D(y,10,11)),"US","Veterans Day (banques/obligataire)","bank");
+push(tg,"US","Thanksgiving","closed");
+push(add(tg,1),"US","Lendemain de Thanksgiving (13h)","early");
+const c24=D(y,11,24);if(wk(c24)&&iso(obs(D(y,11,25)))!==iso(c24))push(c24,"US","Veille de Noël (13h)","early");
+const c25=obs(D(y,11,25));push(c25,"US","Noël"+(iso(c25)!==iso(D(y,11,25))?" (reporté)":""),"closed");
+// UK
+const taken=new Set();
+const ukShift=(d,n)=>{let x=d;while(!wk(x)||taken.has(iso(x)))x=add(x,1);taken.add(iso(x));push(x,"UK",n+(iso(x)!==iso(d)?" (jour de remplacement)":""),"closed")};
+ukShift(D(y,0,1),"Jour de l’An");
+push(GF,"UK","Good Friday","closed");push(EM,"UK","Easter Monday","closed");
+push(nth(y,4,1,0),"UK","Early May Bank Holiday","closed");
+push(last(y,4,0),"UK","Spring Bank Holiday","closed");
+push(last(y,7,0),"UK","Summer Bank Holiday","closed");
+if(dow(D(y,11,25))===6){ukShift(D(y,11,26),"Boxing Day");ukShift(D(y,11,25),"Christmas Day")}else{ukShift(D(y,11,25),"Christmas Day");ukShift(D(y,11,26),"Boxing Day")}
+[D(y,11,24),D(y,11,31)].forEach(d=>{if(wk(d)&&!taken.has(iso(d)))push(d,"UK","Clôture anticipée LSE (12h30)","early")});
+// FR
+push(j1,"FR","Jour de l’An","closed");
+push(GF,"FR","Vendredi saint (Euronext/TARGET2 fermés)","closed");
+push(EM,"FR","Lundi de Pâques","closed");
+push(D(y,4,1),"FR","Fête du Travail","closed");
+const frBank=[[D(y,4,8),"Victoire 1945"],[add(E,39),"Ascension"],[add(E,50),"Lundi de Pentecôte"],[D(y,6,14),"Fête nationale"],[D(y,7,15),"Assomption"],[D(y,10,1),"Toussaint"],[D(y,10,11),"Armistice 1918"]];
+frBank.forEach(([d,n])=>push(d,"FR",n+" (Euronext ouvert, banques FR fermées)","bank"));
+push(D(y,11,25),"FR","Noël","closed");push(D(y,11,26),"FR","Lendemain de Noël (Euronext/TARGET2 fermés)","closed");
+[D(y,11,24),D(y,11,31)].forEach(d=>{if(wk(d))push(d,"FR","Clôture anticipée Euronext (14h05)","early")});
+// FR ponts
+const frHol=[j1,D(y,4,1),...frBank.map(x=>x[0]),D(y,11,25),EM];
+frHol.forEach(h=>{const w=dow(h);
+ if(w===3)push(add(h,1),"FR","Pont (après férié jeudi)","bridge");
+ if(w===1)push(add(h,-1),"FR","Pont (avant férié mardi)","bridge")});
+push(D(y,9,3),"DE","Tag der Deutschen Einheit (banques fermées, Xetra ouvert)","bank");
+push(add(E,39),"DE","Ascension (Allemagne)","bank");push(add(E,50),"DE","Lundi de Pentecôte (Allemagne)","bank");
+[D(y,11,24),D(y,11,31)].forEach(d=>{if(wk(d))push(d,"DE","Xetra fermée","closed")});
+[j1,GF,EM,D(y,4,1),D(y,11,25),D(y,11,26)].forEach(d=>push(d,"DE","Xetra fermée (jour férié)","closed"));
+NW.forEach(([d,c,s,n,i])=>{if(d.slice(0,4)==y)(ev[d]=ev[d]||[]).push({c,s,n,i,t:"news"})});
+TW.forEach(([d,s,n,tk,u])=>{if(d.slice(0,4)==y)(ev[d]=ev[d]||[]).push({c:"US",s,n,tk,u,i:"3",t:"tech"})});
+return cache[y]=ev}
+
+
+const DL=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const $=id=>document.getElementById(id),pd=k=>new Date(k+"T00:00:00Z");
+const store={get(k,d){try{const v=localStorage.getItem("cm:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("cm:"+k,JSON.stringify(v))}catch(e){}}};
+const todayKey=()=>{const n=new Date();return iso(D(n.getFullYear(),n.getMonth(),n.getDate()))};
+const validKey=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&iso(pd(k))===k&&+k.slice(0,4)>=2000&&+k.slice(0,4)<=2100;
+let TK=todayKey(),PLK=iso(add(pd(TK),-2));
+const sv=store.get("state",{})||{};
+const on={US:1,UK:1,FR:1,DE:1,NEWS:1,TECH:1};
+if(sv.on)for(const c in on)if(c in sv.on)on[c]=sv.on[c]?1:0;
+let view=[0,1,2,3].includes(sv.view)?sv.view:"pays",tab=["day","up","rl"].includes(sv.tab)?sv.tab:"day",dir=0;
+let zw=Number.isFinite(sv.zw)?Math.max(1,Math.min(730,Math.round(sv.zw))):30;
+let sel=validKey(location.hash.slice(1))?location.hash.slice(1):TK;
+let Y=pd(sel).getUTCFullYear(),M=pd(sel).getUTCMonth();
+const save=()=>store.set("state",{view,tab,on,zw});
+const RK={closed:4,bank:3,early:2,bridge:1,news:0,tech:0},CC=["US","UK","FR","DE"];
+const SL={tech:"Résultats / événement",news:"Annonce",closed:"Fermé",bank:"Banques fermées",early:"Clôture anticipée",bridge:"Pont",open:"Ouvert"};
+const evAll=k=>year(+k.slice(0,4))[k]||[];
+const isNT=e=>e.t==="news"||e.t==="tech";
+const dominated=k=>evs(k).some(e=>!isNT(e));
+const evs=k=>evAll(k).filter(e=>e.t==="news"?on.NEWS:e.t==="tech"?on.TECH:on[e.c]);
+const best=(k,c)=>{let b=null;evs(k).forEach(e=>{if(e.c===c&&!isNT(e)&&(!b||RK[e.t]>RK[b]))b=e.t});return b};
+const fd=k=>{const d=pd(k);return DL[dow(d)]+" "+d.getUTCDate()+" "+MN[d.getUTCMonth()]};
+const short=n=>n.replace(/\s*\(.*\)/,"");
+const topEv=x=>x.slice().sort((a,b)=>RK[b.t]-RK[a.t])[0];
+const isPast=k=>k<=PLK;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const INS=[["EU","EURUSD"],["GU","GBPUSD"],["XAU","XAUUSD"],["NQ","US100"]],LV=["Tradable","No trade","No trade ✕"],LS=["OK","NO TRADE","NO TRADE ✕"];
+const RL=[
+{c:"US",t:"closed",l:"🇺🇸 Marché US fermé",v:[2,2,2,2]},
+{c:"US",t:"bank",l:"🇺🇸 Banques/obligataire fermés (Columbus, Veterans)",v:[1,1,1,0]},
+{c:"US",t:"early",l:"🇺🇸 Clôture anticipée (13h)",v:[1,1,1,1]},
+{c:"UK",t:"closed",l:"🇬🇧 Bank holiday (Londres fermé)",v:[1,2,1,0]},
+{c:"UK",t:"early",l:"🇬🇧 Clôture anticipée LSE",v:[1,1,1,0]},
+{c:"FR",t:"closed",l:"🇪🇺 Euronext/TARGET2 fermés (Pâques, 1er mai, Noël…)",v:[2,1,1,0]},
+{c:"FR",t:"early",l:"🇫🇷 Clôture anticipée Euronext",v:[1,0,0,0]},
+{c:"DE",t:"bank",l:"🇩🇪 Fériés allemands (Ascension, Pentecôte, 3 octobre)",v:[1,0,0,0]},
+{c:"DE",t:"closed",l:"🇩🇪 Xetra fermée (fériés, 24 et 31 déc.)",v:[1,0,0,0]},
+{c:"FR",t:"bank",re:/Fête nationale/,l:"🇫🇷 14 juillet (Euronext ouvert, banques FR fermées)",v:[1,1,0,0]},
+{c:"FR",t:"bank",l:"🇫🇷 Autres fériés français (Euronext ouvert)",v:[0,0,0,0]},
+{c:"FR",t:"bridge",l:"🇫🇷 Pont français",v:[1,0,0,0]}];
+const rule=e=>RL.find(r=>r.c===e.c&&r.t===e.t&&(!r.re||r.re.test(e.n)));
+const calcRisk=k=>{if(dow(pd(k))>4)return INS.map(()=>({l:0,w:[],n:[],ty:[]}));const o=INS.map(()=>({l:0,w:[],n:[],ty:[]}));(year(+k.slice(0,4))[k]||[]).forEach(e=>{if(e.t==="news"||e.t==="tech"){INS.forEach((_,i)=>{if(e.i.includes(i)){o[i].n.push(e.s);o[i].ty.push(e.t)}});return}const r=rule(e);if(!r)return;r.v.forEach((l,i)=>{if(l>0)o[i].w.push(FL[e.c]+" "+short(e.n));if(l>o[i].l)o[i].l=l})});if(o[0].l>0&&o[1].l===0){o[1].l=1;o[1].w.push("🔗 EURUSD en prudence ou no trade")}if(o[0].l>0&&o[1].l>0&&o[2].l>0&&o[3].l===0){o[3].l=1;o[3].w.push("🔗 EURUSD, GBPUSD et XAUUSD en no trade")}o.forEach(r=>{if(r.l>0){r.n=[];r.ty=[]}});return o};
+const RC=new Map(),RSC=new Map();
+const risk=k=>{let r=RC.get(k);if(!r){r=calcRisk(k);RC.set(k,r)}return r};
+const rsk=k=>{let r=RSC.get(k);if(!r){r=risk(k).map(r=>{const ix=r.n.map((_,j)=>j).filter(j=>r.ty[j]==="news"?on.NEWS:on.TECH);return {...r,n:ix.map(j=>r.n[j]),ty:ix.map(j=>r.ty[j])}});RSC.set(k,r)}return r};
+const mobile=()=>matchMedia("(max-width:900px)").matches;
+const MON=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+const OFF={FOMC:["Fed – calendrier FOMC","https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"],NFP:["BLS – Employment Situation","https://www.bls.gov/schedule/news_release/empsit.htm"],CPI:["BLS – Consumer Price Index","https://www.bls.gov/schedule/news_release/cpi.htm"],BoE:["Bank of England – dates MPC","https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"],BCE:["BCE – calendrier du Conseil des gouverneurs","https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"]};
+const IR={AAPL:"https://investor.apple.com/",MSFT:"https://www.microsoft.com/en-us/Investor",NVDA:"https://investor.nvidia.com/",AMZN:"https://ir.aboutamazon.com/",GOOGL:"https://abc.xyz/investor/",META:"https://investor.atmeta.com/",TSLA:"https://ir.tesla.com/",AVGO:"https://investors.broadcom.com/"};
+const lk=(t,u,x)=>`<a href="${u}" target="_blank" rel="noopener noreferrer"><b>${t}</b><span>${x||"↗"}</span></a>`;
+function srcHTML(k){
+const d=pd(k),y=d.getUTCFullYear(),all=evAll(k),news=all.filter(e=>e.t==="news"),tech=all.filter(e=>e.t==="tech");
+let h=`<div class="sec">Sources macro · ${fd(k)} ${y}</div><div class="sl">`+
+lk("ForexFactory – calendrier du jour",`https://www.forexfactory.com/calendar?day=${MON[d.getUTCMonth()]}${d.getUTCDate()}.${y}`,"date exacte ↗")+
+lk("Investing.com – calendrier économique","https://www.investing.com/economic-calendar/")+
+lk("TradingView – calendrier économique","https://www.tradingview.com/economic-calendar/")+
+[...new Set(news.map(e=>e.s))].map(x=>lk(OFF[x][0],OFF[x][1],"source officielle ↗")).join("")+`</div>`;
+if(tech.length){h+=`<div class="sec">Sources actions (cotées au Nasdaq)</div><div class="sl">`;
+if(tech.some(e=>/résultats/.test(e.n)))h+=lk("Yahoo Finance – résultats du jour",`https://finance.yahoo.com/calendar/earnings?day=${k}`,"date exacte ↗")+lk("Nasdaq – calendrier des résultats",`https://www.nasdaq.com/market-activity/earnings?date=${k}`,"date exacte ↗");
+tech.filter(e=>e.u).forEach(e=>{h+=lk(short(e.n)+" – site officiel",e.u)});
+h+=[...new Set(tech.map(e=>e.tk))].map(t=>lk(t+" – graphique TradingView",`https://www.tradingview.com/symbols/NASDAQ-${t}/`)+lk(t+" – relations investisseurs",IR[t])).join("")+`</div>`}
+return h}
+function renderHead(){
+$("ttl").innerHTML=MN[M]+"<span>"+Y+"</span>";
+const inst=view!=="pays";
+document.querySelectorAll("#vw button").forEach(b=>{const o=String(view)===b.dataset.v;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)});
+document.querySelectorAll("#flt button").forEach(b=>{const c=b.dataset.c,o=!!on[c],lock=inst&&CC.includes(c);b.classList.toggle("on",o);b.setAttribute("aria-pressed",o);b.disabled=lock;b.title=lock?"Sans effet dans les vues instrument":""})}
+let CI={};
+const chipHTML=it=>`<i class="cp ${it[0]}">${it[1]}</i>`;
+const cellChips=a=>a.length?`<span class="cps">${a.map(chipHTML).join("")}</span><span class="pg">${a.length>1?'<span class="pa" data-d="-1">‹</span>':""}<span class="pc">${chipHTML(a[0])}${a.length>1?`<small>1/${a.length}</small>`:""}</span>${a.length>1?'<span class="pa" data-d="1">›</span>':""}</span><span class="dts">${a.map(x=>`<i class="dd ${x[0]}"></i>`).join("")}</span>`:"";
+const grpItems=k=>{const g={},oc=CC.filter(c=>on[c]),n=oc.length;oc.forEach(c=>{const t=best(k,c);if(t)(g[t]=g[t]||[]).push(c)});return Object.entries(g).sort((a,b)=>RK[b[0]]-RK[a[0]]).map(([t,l])=>["t-"+t,l.length===n&&n>1?"TOUS":l.join(" · ")])};
+function renderGrid(){
+const dr=dir;dir=0;
+const first=D(Y,M,1),dim=D(Y,M+1,0).getUTCDate(),rows=Math.ceil((dow(first)+dim)/7),start=add(first,-dow(first));
+const g=$("grid");g.className="grid";g.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;
+CI={};let h="";
+for(let i=0;i<rows*7;i++){
+const d=add(start,i),k=iso(d),e=evs(k),ps=isPast(k);
+let cls="cell"+(d.getUTCMonth()!==M?" out":"")+(dow(d)>4?" we":"")+(k===sel?" sel":"")+(k===TK?" today":""),nm="",items=[],hv=0;
+if(view==="pays"){
+const t=topEv(e);nm=t?short(t.n):"";
+hv=CC.filter(c=>on[c]&&best(k,c)==="closed").length;
+const ev=e.filter(isNT);
+items=[...grpItems(k),...ev.map(x=>[ps?"g":"t-"+x.t,x.s])];
+if(ps&&ev.length&&ev.length===e.length)cls+=" past"}
+else{
+const rr=rsk(k)[view];
+if(rr.l)cls+=" r"+rr.l;
+nm=rr.l?rr.w[0].replace(/^\S+\s/,""):rr.n.join(" + ");
+items=[...(rr.l?[[rr.l==2?"t-closed":"t-bank",LS[rr.l]]]:[]),...rr.n.map((x,j)=>[ps?"g":"t-"+rr.ty[j],x])];
+if(ps&&rr.n.length&&!rr.l)cls+=" past"}
+CI[k]=items;
+const lab=fd(k)+" "+k.slice(0,4)+(e.length?" : "+e.map(x=>short(x.n)).join(", "):"");
+h+=`<div class="${cls}" role="button" tabindex="${k===sel?0:-1}" data-k="${k}"${hv?` style="--h:${hv}"`:""} aria-pressed="${k===sel}"${k===TK?' aria-current="date"':""} aria-label="${esc(lab)}"><span class="n">${d.getUTCDate()}</span><span class="mid${items.length>3?" many":""}"><span class="nm">${nm}</span>${cellChips(items)}</span></div>`}
+g.innerHTML=h;
+if(dr){void g.offsetWidth;g.classList.add(dr>0?"fr":"fl")}}
+function markSel(){
+const g=$("grid"),o=g.querySelector(".cell.sel");
+if(o){o.classList.remove("sel");o.tabIndex=-1;o.setAttribute("aria-pressed","false")}
+const n=g.querySelector(`[data-k="${sel}"]`);
+if(n){n.classList.add("sel");n.tabIndex=0;n.setAttribute("aria-pressed","true")}
+return n}
+const rowsI=k=>rsk(k).map((r,i)=>`<div class="ir"><b>${INS[i][1]}</b><span class="rk r${r.l}">${LV[r.l]}</span><small>${r.w.join(" · ")}${r.n.length?` <span class="nb">⚡ ${r.n.join(", ")}</span>`:""}</small></div>`).join("");
+function dayHTML(){
+const dom=dominated(sel),e=evs(sel),we=dow(pd(sel))>4;
+const R=rsk(sel),nm=i=>INS[i][1],nt=R.flatMap((r,i)=>r.l>0?[nm(i)]:[]),cl=R.flatMap((r,i)=>r.l===2?[nm(i)]:[]),ne=e.filter(isNT),vi=[...new Set(ne.flatMap(x=>INS.flatMap((_,i)=>x.i.includes(i)?[i]:[])))],vo=vi.filter(i=>R[i].l===0).map(nm),vn=vi.filter(i=>R[i].l>0).map(nm),nw=[...new Set(ne.map(x=>x.s))];
+const al=we?"":(nt.length?`<div class="al" style="--c:var(--closed)"><b>NO TRADE</b><span>${nt.join(", ")} : jour fermé, clôture anticipée ou prudence, ne pas trader.${ne.length?" La prudence prime sur l’annonce.":""}</span></div>`:"")+
+(cl.length?`<div class="al" style="--c:var(--closed)"><b>ZONES ✕</b><span>${cl.join(", ")} : toute zone créée ce jour est à bannir. Ne la trade pas, supprime-la du graphique.</span></div>`:"")+
+(ne.length&&!isPast(sel)?`<div class="al" style="--c:var(--news)"><b>⚡ VOLATILITÉ</b><span>${nw.join(" + ")}${vo.length?` sur ${vo.join(", ")} : attention aux exécutions (slippage, spreads larges, pas d’ordres au marché autour de l’heure).`:" : tous les instruments concernés sont déjà en no trade, la prudence prime."}${vo.length&&vn.length?` ${vn.join(", ")} : no trade, la prudence prime.`:""}</span></div>`:"")+
+(dom&&!nt.length&&!isPast(sel)?`<div class="al" style="--c:var(--bank)"><b>PRUDENCE</b><span>Jour de prudence (banques fermées, clôture anticipée ou pont) : aucun de tes instruments n’est en no trade, mais liquidité réduite et exécutions fragiles.</span></div>`:"")+
+(!nt.length&&!ne.length&&!dom&&!isPast(sel)?`<div class="al" style="--c:var(--ln2)"><b>TRADABLE</b><span>Aucune restriction du calendrier ce jour.</span></div>`:"");
+return `<div class="dt">${fd(sel)}<small>${pd(sel).getUTCFullYear()}</small></div>${isPast(sel)?`<div class="al" style="--c:var(--ln2)"><b>ARCHIVE</b><span>Jour passé (plus de 24 h) : les chiffres publiés sont dans les sources ci-dessous.</span></div>${srcHTML(sel)}`:""}${al}<div class="sts">`+
+CC.filter(c=>on[c]).map(c=>{const t=best(sel,c);return `<div class="st" style="--c:${t?`var(--${t})`:"var(--ln)"}">${FL[c]} ${c}<em>${t?SL[t]:we?"Week-end":"Ouvert"}</em></div>`}).join("")+`</div>`+
+(e.length?e.map(x=>`<div class="card" style="--c:var(--${x.t})"><b>${FL[x.c]} ${x.n}</b><p>${IMP[x.t]}</p></div>`).join(""):`<div class="empty">${we?"Week-end, marchés fermés.":"Séance normale sur les marchés sélectionnés."}</div>`)+
+(we?"":`<div class="sec">Tes instruments</div>`+rowsI(sel))+(isPast(sel)?"":srcHTML(sel))}
+function upHTML(){
+const ups=[];for(let i=0;i<500&&ups.length<40;i++){const k=iso(add(pd(TK),i)),x=evs(k);if(x.length)ups.push([k,x])}
+const nx=ups.find(([k,x])=>dow(pd(k))<5&&x.some(z=>z.t==="closed"||z.t==="bank"));
+let h="";
+if(nx){const dd=Math.round((pd(nx[0])-pd(TK))/864e5),t=topEv(nx[1].filter(z=>z.t==="closed"||z.t==="bank"));h=`<div class="nx"><small>Prochaine fermeture</small><b>${short(t.n)}</b><small>${fd(nx[0])} · ${[...new Set(nx[1].map(z=>FL[z.c]))].join(" ")}</small><div class="d">${dd===0?"Aujourd’hui":"J-"+dd}</div></div>`}
+return h+ups.slice(0,14).map(([k,x])=>{const d=pd(k),t=topEv(x);return `<button type="button" class="up" data-k="${k}"><div class="db">${d.getUTCDate()}<small>${MN[d.getUTCMonth()].slice(0,4)}.</small></div><div class="ut">${short(t.n)}<span>${x.map(z=>`<i class="cp t-${z.t}">${isNT(z)?z.s:z.c}</i>`).join("")}</span></div></button>`}).join("")||'<div class="empty">Rien à venir.</div>'}
+function rlHTML(){
+const r=[["var(--closed)","Jour fermé, clôture anticipée, prudence","NO TRADE. Ces jours ne sont pas tradables, quel que soit le setup."],
+["var(--closed)","Zones créées un jour fermé","Zones à bannir. Ne jamais les trader, les supprimer du graphique. Le lendemain, repars de zones créées en séance normale."],
+["var(--news)","Jour d’annonce (FOMC, NFP, CPI, BoE, BCE)","Volatilité forte. Attention aux exécutions : slippage, spreads élargis, pas d’ordre au marché autour de l’heure, réduis la taille."],
+["var(--bridge)","Pont","Volumes minces, marché irrationnel : EURUSD en no trade les jours de pont français."],
+["var(--bank)","14 juillet (Fête nationale)","Euronext ouvert mais banques françaises fermées : EURUSD et GBPUSD en no trade. XAUUSD et US100 restent tradables sauf autre règle."],
+["var(--tech)","Résultats des méga-caps Nasdaq (AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO)","Volatilité sur US100, surtout autour de la clôture US et à l’ouverture suivante : gaps possibles, spreads élargis."],["var(--closed)","Volatilité + prudence","Quand un instrument cumule une annonce et une prudence (ou un no trade), la prudence l’emporte sur cette paire : elle passe en no trade. L’annonce reste visible dans les événements du jour, et l’alerte ⚡ VOLATILITÉ reste active pour les paires encore tradables. Les règles qui en découlent (zones bannies, GBPUSD qui suit EURUSD, US100 qui suit les autres) s’appliquent normalement."],["var(--bank)","GBPUSD suit EURUSD","Quand EURUSD est en prudence ou no trade (Ascension, Pentecôte, Pâques, ponts français, fériés allemands…), GBPUSD passe aussi en no trade, même si Londres est ouvert."],["var(--bank)","US100 suit EURUSD, GBPUSD et XAUUSD","Quand ces trois-là sont tous en prudence ou no trade, US100 passe aussi en prudence, même si son marché est ouvert."],["var(--ln2)","Avant d’exécuter","Vérifie le calendrier officiel (NYSE, LSE, Euronext, TARGET2) : une fermeture exceptionnelle n’y figure pas."]];
+return `<div class="sec" style="margin-top:0">Règles de trading</div>`+r.map(([c,t,d])=>`<div class="card" style="--c:${c}"><b>${t}</b><p>${d}</p></div>`).join("")}
+function renderPanel(mode){
+document.querySelectorAll("#tabs button").forEach(b=>{const o=b.dataset.t===tab;b.classList.toggle("on",o);b.setAttribute("aria-selected",o)});
+$("peek").innerHTML=`${fd(sel)} `+rsk(sel).map((r,i)=>`<span class="rk r${r.l}">${INS[i][0]}</span>`).join("");
+if(tab!=="day"&&!mode)return;
+const b=$("body"),keep=mode==="force"?b.scrollTop:0;
+b.innerHTML=tab==="day"?dayHTML():tab==="up"?upHTML():rlHTML();
+b.scrollTop=keep;
+if(mode==="anim"){b.style.animation="none";void b.offsetWidth;b.style.animation=""}}
+const ns=k=>{let d=add(pd(k),1);while(dow(d)>4)d=add(d,1);return iso(d)};
+const tgtDay=()=>dow(pd(TK))<5?TK:ns(TK);
+let BZ={};
+function bannedZones(){if(BZ[zw])return BZ[zw];const o=[];for(let i=0;i<=zw;i++){const k=iso(add(pd(TK),-i));if(dow(pd(k))>4)continue;const ins=risk(k).flatMap((r,j)=>r.l===2?[INS[j][1]]:[]);if(ins.length)o.push([k,ins])}return BZ[zw]=o}
+function ckCol(k,label){
+const head=`<div class="ckc"><div class="dt">${label}<small>${fd(k)}</small></div>`;
+if(dow(pd(k))>4)return head+`<div class="al" style="--c:var(--ln2)"><b>WEEK-END</b><span>Marchés fermés.</span></div></div>`;
+const R=risk(k),ok=R.filter(r=>r.l===0).length;
+return head+`<div class="ckv">${ok}/4 instruments tradables</div>`+R.map((r,i)=>`<div class="ir"><b>${INS[i][1]}</b><span class="rk r${r.l}">${LV[r.l]}</span><small>${r.w.join(" · ")}${r.n.length?` <span class="nb">⚡ ${r.n.join(", ")}</span>`:""}</small></div>`).join("")+
+evAll(k).filter(e=>e.t==="news"||e.t==="tech").map(e=>`<div class="al" style="--c:var(--news)"><b>⚡ ${e.s}</b><span>${e.n}</span></div>`).join("")+`</div>`}
+function ckHTML(){
+const t=tgtDay(),R=risk(t),zs=bannedZones(),news=evAll(t).filter(e=>e.t==="news"||e.t==="tech"),nt=R.flatMap((r,i)=>r.l>0?[INS[i][1]]:[]);
+const it=["Vérifie le calendrier officiel (NYSE, LSE, Euronext, TARGET2)."];
+if(nt.length)it.push("No trade : "+nt.join(", ")+".");
+if(zs.length)it.push("Ignore les zones créées les jours fermés.");
+news.forEach(e=>it.push(e.n+" : pas d’ordre au marché autour de l’heure."));
+if(news.length)it.push("Réduis la taille les jours de volatilité.");
+const yr=k=>k.slice(0,4)!==TK.slice(0,4)?" "+k.slice(0,4):"";
+const zl=zs.map(([k,i])=>`<div class="zr"><b>${fd(k)}${yr(k)}</b><span>${i.length===4?'<i class="cp t-closed">Tous les instruments</i>':i.map(x=>`<i class="cp t-closed">${x}</i>`).join("")}</span></div>`).join("");
+return `<button class="x" data-close aria-label="Fermer">✕</button><div class="dt">☀ Checklist du matin<small>${dow(pd(TK))<5?fd(TK):"prochaine séance : "+fd(t)}</small></div><div class="ckg">${ckCol(TK,"Aujourd’hui")}${ckCol(ns(TK),"Prochaine séance")}</div>`+
+`<div class="sec">Zones à bannir · ${zs.length} jour${zs.length>1?"s":""} sur les ${zw} derniers jours</div><div class="zf"><div class="seg" id="zseg">${[7,14,30,60,100,200,365].map(n=>`<button data-z="${n}" class="${n===zw?"on":""}">${n} j</button>`).join("")}</div><label class="zi"><input id="zin" type="number" min="1" max="730" value="${zw}">jours</label></div>`+
+(zs.length?`<div class="zl">${zl}</div>`:`<div class="empty">Aucune zone à bannir sur cette période.</div>`)+
+`<div class="sec">Rappels</div>`+it.map(tx=>`<div class="ckl"><i class="dotr"></i><span>${tx}</span></div>`).join("")}
+
+function refocus(root,fn){
+const a=document.activeElement,inside=a&&root.contains(a),id=inside?a.id:"",dz=inside?a.dataset.z:undefined,dm=inside?a.dataset.m:undefined;
+fn();
+if(!inside)return;
+const n=id?$(id):dz!=null?root.querySelector(`[data-z="${dz}"]`):dm!=null?root.querySelector(`[data-m="${dm}"]`):null;
+if(n)n.focus({preventScroll:true})}
+function drawCk(){const el=$("ck"),k=el.scrollTop;refocus(el,()=>{el.innerHTML=ckHTML()});el.scrollTop=k;
+el.querySelectorAll("#zseg button").forEach(b=>b.onclick=()=>setZw(+b.dataset.z));$("zin").onchange=e=>setZw(+e.target.value)}
+function setZw(n){zw=Math.max(1,Math.min(730,Math.round(n)||30));save();drawCk();renderKpi()}
+let lastFocus=null;
+const popOpen=()=>!$("veil").hidden;
+function closePops(keep){
+const was=popOpen();
+$("mp").hidden=$("lgp").hidden=$("ck").hidden=$("veil").hidden=true;
+if(!keep){if(was&&lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});lastFocus=null}}
+function openPop(id,first){
+const lf=popOpen()?lastFocus:document.activeElement;
+closePops(true);lastFocus=lf;
+$(id).hidden=false;$("veil").hidden=false;
+const f=(first&&$(id).querySelector(first))||$(id).querySelector("button");
+if(f)f.focus({preventScroll:true})}
+function trapTab(e){
+const p=["mp","lgp","ck"].map($).find(x=>!x.hidden);if(!p)return;
+const f=[...p.querySelectorAll("button:not([disabled]),input")].filter(x=>x.offsetParent!==null);if(!f.length)return;
+const i=f.indexOf(document.activeElement);
+if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+else if(!e.shiftKey&&(i===f.length-1||i===-1)){e.preventDefault();f[0].focus()}}
+function openCk(){drawCk();openPop("ck","[data-close]")}
+function setLed(){const R=risk(tgtDay());$("led").style.setProperty("--c",R.some(r=>r.l>0)?"var(--closed)":R.some(r=>r.n.length)?"var(--news)":"var(--ln2)")}
+function renderKpi(){
+const t=tgtDay(),R=risk(t),ok=R.filter(r=>r.l===0).length,zs=bannedZones();let nc=null,nn=null;
+for(let i=0;i<400&&(!nc||!nn);i++){const k=iso(add(pd(TK),i));if(dow(pd(k))>4)continue;const a=evAll(k);
+if(!nc){const c=a.filter(e=>e.t==="closed"||e.t==="bank");if(c.length)nc=[k,topEv(c),i]}
+if(!nn){const n=a.filter(isNT);if(n.length)nn=[k,n[0],i]}}
+const tm=e=>(e.n.match(/\(([^)]+)\)/)||[])[1]||"";
+const K=[[t===TK?"Séance du jour":"Prochaine séance",ok+"/4 tradables",fd(t),ok===4?"var(--news)":ok===0?"var(--closed)":"var(--bank)"],
+["Prochaine fermeture",nc?(nc[2]===0?"Aujourd’hui":"J-"+nc[2]):"—",nc?short(nc[1].n)+" · "+fd(nc[0]):"Rien à venir"],
+["Prochaine annonce",nn?nn[1].s:"—",nn?fd(nn[0])+(tm(nn[1])?" · "+tm(nn[1]):""):"Rien à venir"],
+["Zones à bannir",String(zs.length),zs.length?"jours fermés ("+zw+" derniers jours)":"aucune sur "+zw+" jours",zs.length?"var(--closed)":""]];
+$("kpis").innerHTML=K.map(([l,v,x,c],i)=>`<div class="kpi${i===3?" k4":""}"${i===3?' role="button" tabindex="0" aria-label="Ouvrir la checklist : zones à bannir"':""} style="--c:${c||"var(--tx)"}"><small>${l}</small><b>${v}</b><span>${x}</span></div>`).join("")}
+function renderAll(){renderHead();renderGrid();renderPanel("force");renderKpi();setLed()}
+function hashSync(){try{const h=sel===TK?"":"#"+sel;if(location.hash!==h&&!(h===""&&location.hash===""))history.replaceState(null,"",location.pathname+location.search+h)}catch(e){}}
+const gridFocus=()=>{const a=document.activeElement;return a===document.body||$("grid").contains(a)};
+function setSel(k,o={}){
+const d=pd(k),ny=d.getUTCFullYear(),nm=d.getUTCMonth(),chg=ny!==Y||nm!==M;
+sel=k;
+if(chg){dir=(ny*12+nm)>(Y*12+M)?1:-1;Y=ny;M=nm;renderHead();renderGrid()}else markSel();
+renderPanel(o.anim?"anim":undefined);
+hashSync();
+if(o.focus){const c=$("grid").querySelector(`[data-k="${k}"]`);if(c)c.focus({preventScroll:true})}}
+function goTo(k,focus){const sw=tab!=="day";if(sw){tab="day";save()}setSel(k,{anim:sw,focus})}
+function go(n){const d=pd(sel),dim=D(Y,M+n+1,0).getUTCDate();setSel(iso(D(Y,M+n,Math.min(d.getUTCDate(),dim))),{focus:gridFocus()})}
+const setSheet=o=>{$("side").classList.toggle("open",o);$("handle").setAttribute("aria-expanded",String(o))};
+function pick(k){goTo(k,false);if(mobile())setSheet(true)}
+function setView(v){view=v;dir=0;save();renderHead();renderGrid();renderPanel("force")}
+let mpY=Y;
+function openMP(){mpY=Y;drawMP();openPop("mp",".mg .on")}
+function drawMP(){refocus($("mp"),()=>{$("mp").innerHTML=`<div class="my"><button id="my0" aria-label="Année précédente">‹</button><span>${mpY}</span><button id="my1" aria-label="Année suivante">›</button></div><div class="mg">`+MN.map((m,i)=>`<button data-m="${i}" class="${i===M&&mpY===Y?"on":""}">${m.slice(0,4)}${m.length>4?".":""}</button>`).join("")+`</div><button class="pill mpt" data-today>Aujourd’hui</button>`});
+$("my0").onclick=()=>{mpY--;drawMP()};$("my1").onclick=()=>{mpY++;drawMP()}}
+$("mp").addEventListener("click",e=>{
+const m=e.target.closest("[data-m]"),t=e.target.closest("[data-today]");
+if(m){const mi=+m.dataset.m,dim=D(mpY,mi+1,0).getUTCDate();closePops();setSel(iso(D(mpY,mi,Math.min(pd(sel).getUTCDate(),dim))),{anim:false})}
+else if(t){closePops();goTo(TK)}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closePops()});
+$("ttl").onclick=openMP;$("lg").onclick=()=>openPop("lgp","[data-close]");$("veil").onclick=()=>closePops();$("ckb").onclick=openCk;
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("today").onclick=()=>goTo(TK);
+$("kpis").addEventListener("click",e=>{if(e.target.closest(".k4"))openCk()});
+$("grid").addEventListener("click",e=>{
+const c=e.target.closest(".cell");if(!c)return;
+const a=e.target.closest(".pa");
+if(a){const items=CI[c.dataset.k],pg=c.querySelector(".pg"),n=items.length;let ix=(+pg.dataset.ix||0);ix=(ix+ +a.dataset.d+n)%n;pg.dataset.ix=ix;pg.querySelector(".pc").innerHTML=chipHTML(items[ix])+`<small>${ix+1}/${n}</small>`;return}
+pick(c.dataset.k)});
+$("body").addEventListener("click",e=>{const u=e.target.closest(".up");if(u)goTo(u.dataset.k)});
+document.querySelectorAll("#vw button").forEach(b=>b.onclick=()=>setView(b.dataset.v==="pays"?"pays":+b.dataset.v));
+document.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(b.disabled)return;on[c]=on[c]?0:1;if(c==="NEWS"||c==="TECH")RSC.clear();dir=0;save();renderHead();renderGrid();renderPanel("force")});
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;save();renderPanel("anim")});
+$("handle").onclick=()=>setSheet(!$("side").classList.contains("open"));
+let hy=null;
+$("handle").addEventListener("touchstart",e=>{hy=e.touches[0].clientY},{passive:true});
+$("handle").addEventListener("touchend",e=>{if(hy==null)return;const dy=e.changedTouches[0].clientY-hy;hy=null;if(Math.abs(dy)>40){setSheet(dy<0);e.preventDefault()}},{passive:false});
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+$("theme").onclick=()=>{const n=isDark()?"light":"dark";root.dataset.theme=n;store.set("theme",n)};
+let wLock=0;
+$("cal").addEventListener("wheel",e=>{
+if(e.ctrlKey)return;
+e.preventDefault();
+const t=performance.now(),d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+if(t<wLock){wLock=Math.max(wLock,t+160);return}
+if(Math.abs(d)<12)return;
+wLock=t+380;go(d>0?1:-1)},{passive:false});
+let tx=0,ty=0;
+$("cal").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("cal").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
+addEventListener("keydown",e=>{
+if(e.metaKey||e.ctrlKey||e.altKey)return;
+const k=e.key,t=e.target,typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable);
+if(k==="Escape"){if(popOpen()||$("side").classList.contains("open")){closePops();setSheet(false)}return}
+if(k==="Tab"&&popOpen()){trapTab(e);return}
+if(typing||popOpen())return;
+const cl=t&&t.classList;
+if((k==="Enter"||k===" ")&&cl&&cl.contains("cell")){e.preventDefault();pick(t.dataset.k);return}
+if((k==="Enter"||k===" ")&&cl&&cl.contains("k4")){e.preventDefault();openCk();return}
+const mv={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7};
+if(k in mv){e.preventDefault();setSel(iso(add(pd(sel),mv[k])),{focus:gridFocus()})}
+else if(k==="PageUp"||k==="[")go(-1);
+else if(k==="PageDown"||k==="]")go(1);
+else if(k==="t"||k==="T")goTo(TK,gridFocus());
+else if(k==="m"||k==="M")openCk();
+else if(k==="?")openPop("lgp","[data-close]");
+else if(/^[1-5]$/.test(k))setView(k==="1"?"pays":+k-2)});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(validKey(h)&&h!==sel)goTo(h)});
+const FMT=["Europe/London","Europe/Paris","America/New_York"].map(z=>new Intl.DateTimeFormat("fr-FR",{timeZone:z,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}));
+const clk=()=>{const n=new Date(),f=i=>FMT[i].format(n);$("clk").innerHTML=`<span>LON <b>${f(0)}</b></span><span>PAR <b>${f(1)}</b></span><span>NYC <b>${f(2)}</b></span>`};
+function checkDay(){
+const t=todayKey();if(t===TK)return;
+const was=sel===TK;TK=t;PLK=iso(add(pd(TK),-2));BZ={};
+if(was)sel=TK;
+const d=pd(sel);Y=d.getUTCFullYear();M=d.getUTCMonth();
+renderAll()}
+function tick(){clk();checkDay();setTimeout(tick,60000-Date.now()%60000+30)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){clk();checkDay()}});
+renderAll();tick();
+</script>
+</body>
+</html>
 
